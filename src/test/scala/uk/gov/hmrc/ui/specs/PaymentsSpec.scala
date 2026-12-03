@@ -67,6 +67,10 @@ class PaymentsSpec
       PaymentAllocation.verifyPageTitle(PaymentAllocation.pageTitle)
       // User clicks on Accounting period ending hyper link
       // User navigates to Accounting period page
+      When("the user navigates to the payments on account page")
+      PaymentsOnAccount.navigateToPage(PaymentsOnAccount.pageUrl)
+      PaymentsOnAccount.verifyPageTitle(PaymentsOnAccount.pageTitle)
+
     }
   }
 }
