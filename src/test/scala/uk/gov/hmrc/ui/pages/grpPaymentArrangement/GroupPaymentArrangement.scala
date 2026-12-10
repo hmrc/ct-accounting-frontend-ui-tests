@@ -24,4 +24,11 @@ object GroupPaymentArrangement extends BasePage {
 
   override def pageTitle: String = "Group Payment Arrangement - GOV.UK"
 
+  val PaymentsLink: String = "/ct-accounting/group-payment-arrangement/group-payments?paginationIndex=1"
+
+  val GroupTaxesLink: String = "/ct-accounting/group-payment-arrangement/group-taxes?page=1"
+
+  val GroupPaymentArrangementBreadcrumb: String = "/ct-accounting/group-payment-arrangement"
+
+  val GroupTaxesBreadCrumb: String = "/ct-accounting/group-payment-arrangement/group-taxes?page=1"
 }

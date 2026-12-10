@@ -46,8 +46,7 @@ class AccountingPeriodSpec
       Given("The user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
       When("The User navigated to Accounting Periods Page")
       AccountingPeriods.navigateToPage(AccountingPeriods.pageUrl)
@@ -72,8 +71,7 @@ class AccountingPeriodSpec
       Given("The user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
 
       When("The User navigated to Accounting Periods Page")
@@ -127,8 +125,7 @@ class AccountingPeriodSpec
       Given("The user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
       When("The User navigated to Accounting Periods Page")
       AccountingPeriods.navigateToPage(AccountingPeriods.pageUrl)
@@ -153,8 +150,7 @@ class AccountingPeriodSpec
       Given("The user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
       When("The User navigated to Accounting Periods Page")
       AccountingPeriods.navigateToPage(AccountingPeriods.pageUrl)
@@ -179,8 +175,7 @@ class AccountingPeriodSpec
       Given("The user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
       When("The User navigated to Accounting Periods Page")
       AccountingPeriods.navigateToPage(AccountingPeriods.pageUrl)
@@ -206,8 +201,7 @@ class AccountingPeriodSpec
       Given("The user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
       When("The User navigated to Accounting Periods Page")
       AccountingPeriods.navigateToPage(AccountingPeriods.pageUrl)
