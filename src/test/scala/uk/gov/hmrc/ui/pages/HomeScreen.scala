@@ -32,8 +32,6 @@
 
 package uk.gov.hmrc.ui.pages
 
-import uk.gov.hmrc.ui.pages.BasePage
-
 object HomeScreen extends BasePage {
 
   override def pageUrl: String =

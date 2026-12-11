@@ -26,9 +26,9 @@ object AccountingPeriods extends BasePage {
 
   val InterestBreadCrumbsLink: String = "/ct-accounting/accounting-period-overview/interest"
 
-  val AccountingPeriodEndingBreadCrumbsLink: String = "/ct-accounting/accounting-period-overview"
+  val AccountingPeriodEndingBreadCrumbsLink: String = "/ct-accounting/view-accounting-periods/accounting-period-ending"
 
   val AccountingPeriodsBreadCrumbsLink: String = "/ct-accounting/accounting-periods"
 
-  val AccountingPeriodEndingHyperlink: String = "/ct-accounting/accounting-period-overview"
+  val AccountingPeriodEndingHyperlink: String = "/ct-accounting/view-accounting-periods/accounting-period-ending"
 }
