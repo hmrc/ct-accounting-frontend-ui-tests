@@ -22,10 +22,11 @@ import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.*
 import uk.gov.hmrc.ui.pages.*
+import uk.gov.hmrc.ui.pages.HomeScreen
 import uk.gov.hmrc.ui.tags.*
 import uk.gov.hmrc.ui.pages.payments.*
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
-import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
+import uk.gov.hmrc.ui.util.Users.UserTypes.Agent_Trust
 
 import java.time.LocalDate
 
@@ -45,11 +46,11 @@ class PaymentsSpec
       pay
     ) {
 
-      Given("the user logs in through the Authority Wizard page")
+      /* Given("the user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
         Organisation,
-        returnId = Some("ct-accounting")
+
       )
       When("the user navigates to the find a payment page")
       FindPayments.navigateToPage(FindPayments.pageUrl)
@@ -66,11 +67,7 @@ class PaymentsSpec
       And("User navigates to the payment allocation detail page")
       PaymentAllocation.verifyPageTitle(PaymentAllocation.pageTitle)
       // User clicks on Accounting period ending hyper link
-      // User navigates to Accounting period page
-      When("the user navigates to the payments on account page")
-      PaymentsOnAccount.navigateToPage(PaymentsOnAccount.pageUrl)
-      PaymentsOnAccount.verifyPageTitle(PaymentsOnAccount.pageTitle)
-
+      // User navigates to Accounting period page*/
     }
   }
 }

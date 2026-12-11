@@ -19,8 +19,6 @@ package uk.gov.hmrc.ui.pages
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.AuthWizard.{click, sendKeys}
 import uk.gov.hmrc.ui.util.Env
-import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
-import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
 import uk.gov.hmrc.ui.util.Users.{LoginTypes, UserTypes}
 
 import scala.annotation.unused
@@ -53,29 +51,14 @@ object AuthWizard extends BasePage {
   // Urls to be updated when available
   def buildRedirectUrl(
     @unused loginType: LoginTypes,
-    @unused userType: UserTypes,
-    returnId: Option[String] = None
+    @unused userType: UserTypes
   ): String =
-    returnId match {
-      case Some(id) =>
-        val Redirect =
-          if (
-            Env.baseUrl.equals(
-              s"http://localhost:9949/auth-login-stub/gg-sign-in?continue=http://localhost:10910/stamp-duty-land-tax-filing"
-            )
-          ) s"http://localhost:10910/stamp-duty-land-tax-filing/returnTaskList?returnId=$id"
-          else s"/stamp-duty-land-tax-filing/returnTaskList?returnId=$id"
-        Redirect
-      case _        =>
-        val Redirect =
-          if (
-            Env.baseUrl.equals(
-              "http://localhost:9949/auth-login-stub/gg-sign-in?continue=http://localhost:10910/stamp-duty-land-tax-filing"
-            )
-          ) "http://localhost:10910/stamp-duty-land-tax-filing"
-          else s"/stamp-duty-land-tax-filing"
-        Redirect
-    }
+    if (
+      Env.baseUrl.equals(
+        "http://localhost:9949/auth-login-stub/gg-sign-in?continue=http://localhost:11200/ct-accounting"
+      )
+    ) "http://localhost:11200/ct-accounting"
+    else "/ct-accounting"
 
   def fillInputsOrganisation(): this.type = {
     driver.findElement(affinityGroup).sendKeys("Organisation")
@@ -89,20 +72,20 @@ object AuthWizard extends BasePage {
     driver.findElement(affinityGroup).sendKeys("Agent")
     driver.findElement(enrolmentKey).sendKeys("IR-CT-AGENT")
     driver.findElement(enrolmentId).sendKeys("IRAgentReference")
-    driver.findElement(enrolmentValue).sendKeys("N12A36")
+    driver.findElement(enrolmentValue).sendKeys("123456")
     this
   }
 
-  def login(@unused loginType: LoginTypes, @unused userType: UserTypes, returnId: Option[String] = None): Unit = {
+  def login(@unused loginType: LoginTypes, @unused userType: UserTypes): Unit = {
     AuthWizard.navigateToPage(url)
-    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Organisation, returnId))
+    sendKeys(redirectUrl, buildRedirectUrl(loginType, userType))
     fillInputsOrganisation()
     click(btnSubmit)
   }
 
-  def loginAgent(@unused loginType: LoginTypes, @unused userType: UserTypes, returnId: Option[String] = None): Unit = {
+  def loginAgent(@unused loginType: LoginTypes, @unused userType: UserTypes): Unit = {
     AuthWizard.navigateToPage(url)
-    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Organisation, returnId))
+    sendKeys(redirectUrl, buildRedirectUrl(loginType, userType))
     fillInputsAgent()
     click(btnSubmit)
   }

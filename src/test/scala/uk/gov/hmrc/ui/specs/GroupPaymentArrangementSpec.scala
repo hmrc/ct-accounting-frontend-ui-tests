@@ -46,22 +46,24 @@ class GroupPaymentArrangementSpec
       Given("the user logs in through the Authority Wizard page")
       AuthWizard.login(
         HASDIRECT,
-        Organisation,
-        returnId = Some("ct-accounting")
+        Organisation
       )
       When("the user navigates to the Group Payment Arrangement page")
       GroupPaymentArrangement.navigateToPage(GroupPaymentArrangement.pageUrl)
       GroupPaymentArrangement.verifyPageTitle(GroupPaymentArrangement.pageTitle)
-      When("The user navigates to the Group Payment page")
-      // User clicks on Group Payment hyperlink
-      GroupPayments.navigateToPage(GroupPayments.pageUrl)
+      When("The user clicks on Group Payments hyperlink")
+      GroupPaymentArrangement.clickLinkByHref(GroupPaymentArrangement.PaymentsLink)
+      Then("The user navigates to the Group Payment page")
       GroupPayments.verifyPageTitle(GroupPayments.pageTitle)
-      // User clicks on Group Taxes hyperlink
-      When("The user navigates to the GroupTaxes page")
-      GroupTaxes.navigateToPage(GroupTaxes.pageUrl)
+
+      When("The user clicks on Group Taxes hyperlink")
+      GroupPaymentArrangement.clickLinkByHref(GroupPaymentArrangement.GroupTaxesLink)
+      Then("The user navigates to the GroupTaxes page")
       GroupTaxes.verifyPageTitle(GroupTaxes.pageTitle)
-      When("The user navigates to the payment allocated page")
-      PaymentAllocated.navigateToPage(PaymentAllocated.pageUrl)
+
+      When("The user clicks on payment allocated hyperlink")
+      GroupTaxes.clickLinkByHref(GroupTaxes.PaymentAllocatedHyperlink)
+      Then("The user navigates to the payment allocated page")
       PaymentAllocated.verifyPageTitle(PaymentAllocated.pageTitle)
     }
   }

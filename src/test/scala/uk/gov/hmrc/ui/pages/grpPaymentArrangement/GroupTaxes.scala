@@ -20,8 +20,10 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object GroupTaxes extends BasePage {
 
-  override def pageUrl: String = "http://localhost:11200/ct-accounting/group-payment-arrangement/group-taxes"
+  override def pageUrl: String = "/ct-accounting/group-payment-arrangement/group-taxes"
 
   override def pageTitle: String = "Group taxes - Group Payment Arrangement - GOV.UK"
 
+  val PaymentAllocatedHyperlink: String =
+    "/ct-accounting/group-payment-arrangement/group-taxes/payment-allocated?page=1"
 }
