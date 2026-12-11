@@ -46,11 +46,12 @@ class PaymentsSpec
       pay
     ) {
 
-      /* Given("the user logs in through the Authority Wizard page")
-      AuthWizard.loginAgent(HASDIRECT, Agent_Trust)
-      When("the user clicks on view clients from home page")
-      HomeScreen.clickLinkByHref(HomeScreen.viewClients)
-      HomeScreen.clickLinkByHref(HomeScreen.clickClient)
+      Given("the user logs in through the Authority Wizard page")
+      AuthWizard.login(
+        HASDIRECT,
+        Organisation,
+        returnId = Some("ct-accounting")
+      )
       When("the user navigates to the find a payment page")
       FindPayments.navigateToPage(FindPayments.pageUrl)
       FindPayments.verifyPageTitle(FindPayments.pageTitle)
@@ -66,7 +67,7 @@ class PaymentsSpec
       And("User navigates to the payment allocation detail page")
       PaymentAllocation.verifyPageTitle(PaymentAllocation.pageTitle)
       // User clicks on Accounting period ending hyper link
-      // User navigates to Accounting period page*/
+      // User navigates to Accounting period page
     }
   }
 }
